@@ -1,998 +1,332 @@
-HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Nasim Mortazavi | Computational Scientist | Neuroscience & AI for Health</title>
+<title>Nasim Mortazavi — Computational Scientist</title>
 
-<meta name="description" content="Nasim Mortazavi is a computational scientist working at the intersection of human neuroscience, health data, AI, machine learning, statistical modeling, and scientific software development.">
+<meta name="description" content="Nasim Mortazavi builds and validates computational tools for noisy human biosignals: intracranial SEEG, hippocampal sharp-wave ripples, mixed-effects modelling, and reproducible analysis pipelines for health data.">
 <meta name="author" content="Nasim Mortazavi">
 <meta name="theme-color" content="#fdfcf8">
+<link rel="canonical" href="https://nasim-mortazavi.github.io/">
+
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://nasim-mortazavi.github.io/">
+<meta property="og:title" content="Nasim Mortazavi — Computational Scientist">
+<meta property="og:description" content="Human hippocampal SEEG, sharp-wave ripples, mixed-effects modelling, and reproducible pipelines for health data.">
+<!-- TODO: add a 1200x630 preview image to the repo (e.g. og.png) and uncomment:
+<meta property="og:image" content="https://nasim-mortazavi.github.io/og.png"> -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nasim Mortazavi — Computational Scientist">
+<meta name="twitter:description" content="Human hippocampal SEEG, sharp-wave ripples, mixed-effects modelling, and reproducible pipelines for health data.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fdfcf8'/%3E%3Cpath d='M3 16c2 0 2-7 4-7s2 14 4 14 2-16 4-16 2 16 4 16 2-14 4-14 2 7 4 7' fill='none' stroke='%232c4d37' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 
 <style>
-  :root {
-    /* Minimalist & Clean Palette */
-    --bg: #fdfcf8;
-    --bg-2: #f4eee4;
-    --paper: #ffffff;
-    --paper-soft: #fbfaf6;
-    --ink: #111111;
-    --ink-soft: #333333;
-    --muted: #666666;
-    --muted-2: #888888;
-    --line: #e6e2d8;
-    --line-strong: #d1cbc0;
-    --accent: #2c4d37;
-    --accent-dark: #1b3323;
-    --accent-soft: #5b7a60;
-    --gold: #91683c;
-    --gold-soft: #c8a77a;
-    
-    /* Refined Shadows and Borders for a Professional Aesthetic */
-    --shadow: 0 12px 40px rgba(0, 0, 0, 0.04);
-    --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.02);
-    --radius: 12px;
-    --radius-sm: 8px;
-    
-    --maxw: 1100px;
-    --content: 760px;
-  }
-
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    min-height: 100vh;
-    font-family: "Newsreader", Georgia, serif;
-    font-size: 18px;
-    line-height: 1.75;
-    color: var(--ink);
-    background: var(--bg);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  ::selection {
-    background: rgba(44, 77, 55, 0.15);
-  }
-
-  a {
-    color: var(--accent);
-    text-decoration: none;
-    transition: color 0.2s ease;
-  }
-
-  a:hover {
-    color: var(--accent-dark);
-  }
-
-  .skip-link {
-    position: absolute;
-    left: 20px;
-    top: -60px;
-    z-index: 100;
-    background: var(--ink);
-    color: var(--paper);
-    padding: 10px 14px;
-    border-radius: var(--radius-sm);
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 13px;
-    transition: top 0.2s ease;
-  }
-
-  .skip-link:focus {
-    top: 18px;
-  }
-
-  .site-shell {
-    width: min(calc(100% - 40px), var(--maxw));
-    margin: 0 auto;
-    position: relative;
-  }
-
-  .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    background: rgba(253, 252, 248, 0.9);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .nav-inner {
-    width: min(calc(100% - 40px), var(--maxw));
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 16px 0;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    color: var(--ink);
-    text-decoration: none;
-  }
-
-  .brand-mark {
-    width: 36px;
-    height: 36px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--line-strong);
-    border-radius: 50%;
-    background: var(--paper);
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    color: var(--accent);
-  }
-
-  .brand-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.2;
-  }
-
-  .brand-name {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .brand-role {
-    margin-top: 2px;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 0.02em;
-  }
-
-  nav ul {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    list-style: none;
-  }
-
-  nav a.link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
-    padding: 0 12px;
-    border-radius: 4px;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-
-  nav a.link:hover {
-    color: var(--accent);
-    background: rgba(44, 77, 55, 0.05);
-  }
-
-  main {
-    position: relative;
-  }
-
-  section {
-    scroll-margin-top: 100px;
-  }
-
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
-    gap: 60px;
-    align-items: center;
-    padding: 100px 0 80px;
-  }
-
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 24px;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-
-  .eyebrow::before {
-    content: "";
-    width: 40px;
-    height: 1px;
-    background: var(--accent-soft);
-  }
-
-  h1 {
-    max-width: 780px;
-    font-family: "Fraunces", Georgia, serif;
-    font-weight: 500;
-    font-size: clamp(3rem, 7.5vw, 6rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--ink);
-  }
-
-  .hero-title-break {
-    display: block;
-  }
-
-  .subtitle {
-    margin-top: 28px;
-    max-width: 650px;
-    font-size: clamp(1.15rem, 2vw, 1.35rem);
-    line-height: 1.6;
-    color: var(--ink-soft);
-  }
-
-  .subtitle .accent {
-    color: var(--accent);
-    font-style: italic;
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 40px;
-  }
-
-  .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 46px;
-    padding: 0 24px;
-    border-radius: var(--radius-sm);
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-  }
-
-  .button.primary {
-    color: var(--paper);
-    background: var(--accent);
-    border: 1px solid var(--accent);
-  }
-
-  .button.primary:hover {
-    background: var(--accent-dark);
-    transform: translateY(-1px);
-  }
-
-  .button.secondary {
-    color: var(--ink);
-    border: 1px solid var(--line-strong);
-    background: transparent;
-  }
-
-  .button.secondary:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    transform: translateY(-1px);
-  }
-
-  .hero-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 32px;
-  }
-
-  .hero-tags span {
-    display: inline-flex;
-    align-items: center;
-    min-height: 28px;
-    padding: 0 12px;
-    border-radius: 4px;
-    background: var(--paper-soft);
-    border: 1px solid var(--line);
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 11px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .hero-card {
-    position: relative;
-    min-height: 480px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--paper);
-    box-shadow: var(--shadow);
-    overflow: hidden;
-  }
-
-  .science-visual {
-    position: absolute;
-    inset: 34px 26px 134px;
-    display: grid;
-    place-items: center;
-  }
-
-  .science-visual svg {
-    width: 100%;
-    max-width: 440px;
-    height: auto;
-    overflow: visible;
-  }
-
-  .draw-line {
-    stroke-dasharray: 1000;
-    stroke-dashoffset: 1000;
-    animation: drawLine 3s ease forwards;
-  }
-
-  @keyframes drawLine {
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-
-  .hero-card-label {
-    position: absolute;
-    left: 24px;
-    right: 24px;
-    bottom: 24px;
-    display: grid;
-    gap: 16px;
-  }
-
-  .label-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .label-line {
-    height: 1px;
-    flex: 1;
-    background: var(--line);
-  }
-
-  .metric-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-
-  .metric {
-    min-height: 80px;
-    padding: 16px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: var(--paper-soft);
-  }
-
-  .metric strong {
-    display: block;
-    font-family: "Fraunces", Georgia, serif;
-    font-size: 1.1rem;
-    font-weight: 500;
-    line-height: 1.2;
-    color: var(--accent);
-  }
-
-  .metric span {
-    display: block;
-    margin-top: 6px;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 10px;
-    line-height: 1.4;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .section-card {
-    margin: 40px 0;
-    padding: 60px 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .section-grid {
-    display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: 60px;
-    align-items: start;
-  }
-
-  .section-kicker {
-    position: sticky;
-    top: 100px;
-  }
-
-  h2 {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-
-  .section-note {
-    margin-top: 16px;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12px;
-    line-height: 1.6;
-    color: var(--muted);
-  }
-
-  .prose {
-    max-width: var(--content);
-  }
-
-  .prose p {
-    color: var(--ink-soft);
-  }
-
-  .prose p + p {
-    margin-top: 1.2rem;
-  }
-
-  .prose a {
-    border-bottom: 1px solid var(--line-strong);
-    padding-bottom: 2px;
-  }
-
-  .prose a:hover {
-    border-bottom-color: var(--accent);
-  }
-
-  .toolkit {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 40px;
-  }
-
-  .tool {
-    padding: 20px 16px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: var(--paper);
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 11px;
-    line-height: 1.5;
-    color: var(--muted);
-  }
-
-  .tool strong {
-    display: block;
-    margin-bottom: 8px;
-    font-family: "Newsreader", Georgia, serif;
-    font-size: 1.1rem;
-    font-weight: 500;
-    color: var(--ink);
-  }
-
-  .research-feature {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 40px;
-    align-items: center;
-    margin-bottom: 40px;
-  }
-
-  .research-figure {
-    min-height: 330px;
-    display: grid;
-    place-items: center;
-    border-radius: var(--radius);
-    background: var(--paper);
-    border: 1px solid var(--line);
-    overflow: hidden;
-  }
-
-  .research-figure svg {
-    width: 100%;
-    height: auto;
-    max-width: 420px;
-    padding: 20px;
-  }
-
-  .research-feature h3 {
-    font-family: "Fraunces", Georgia, serif;
-    font-size: 1.8rem;
-    line-height: 1.2;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-
-  .research-feature p {
-    margin-top: 16px;
-    color: var(--muted);
-    font-size: 1.05rem;
-  }
-
-  .research-list {
-    display: grid;
-    gap: 20px;
-  }
-
-  .research-item {
-    position: relative;
-    padding: 30px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: var(--paper);
-    transition: transform 0.2s ease, border-color 0.2s ease;
-  }
-
-  .research-item:hover {
-    transform: translateY(-2px);
-    border-color: var(--line-strong);
-  }
-
-  .research-item::before {
-    content: "";
-    position: absolute;
-    left: -1px;
-    top: 24px;
-    bottom: 24px;
-    width: 3px;
-    border-radius: 4px;
-    background: var(--accent);
-  }
-
-  .research-item h3 {
-    font-family: "Fraunces", Georgia, serif;
-    font-size: 1.4rem;
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--ink);
-  }
-
-  .meta {
-    margin-top: 8px;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--accent-soft);
-  }
-
-  .research-item p {
-    margin-top: 12px;
-    font-size: 1.05rem;
-    line-height: 1.6;
-    color: var(--muted);
-  }
-
-  .project-intro {
-    max-width: var(--content);
-    margin-bottom: 40px;
-    color: var(--ink-soft);
-  }
-
-  .project-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .project-card {
-    position: relative;
-    min-height: 280px;
-    display: flex;
-    flex-direction: column;
-    padding: 32px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: var(--paper);
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .project-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent-soft);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .project-card h3 {
-    position: relative;
-    z-index: 1;
-    font-family: "Fraunces", Georgia, serif;
-    font-size: 1.4rem;
-    font-weight: 500;
-    line-height: 1.2;
-    color: var(--ink);
-  }
-
-  .project-card p {
-    position: relative;
-    z-index: 1;
-    margin-top: 16px;
-    color: var(--muted);
-    font-size: 1.05rem;
-    line-height: 1.6;
-  }
-
-  .project-footer {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: auto;
-    padding-top: 24px;
-  }
-
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    min-height: 26px;
-    padding: 0 10px;
-    border: 1px solid var(--line-strong);
-    border-radius: 4px;
-    background: var(--paper-soft);
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-
-  .chip.gold {
-    color: var(--gold);
-    border-color: var(--gold-soft);
-    background: rgba(167, 119, 69, 0.05);
-  }
-
-  .chip.muted {
-    color: var(--muted);
-  }
-
-  .project-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 20px;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--accent);
-    border-bottom: 1px solid transparent;
-    width: max-content;
-  }
-
-  .project-link:hover {
-    border-bottom-color: var(--accent);
-  }
-
-  .pub-list {
-    display: grid;
-    gap: 16px;
-  }
-
-  .pub {
-    padding: 24px 30px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: var(--paper);
-  }
-
-  .pub .title {
-    font-weight: 500;
-    font-size: 1.1rem;
-    line-height: 1.4;
-    color: var(--ink);
-  }
-
-  .pub .cite {
-    margin-top: 8px;
-    font-size: 1rem;
-    color: var(--muted);
-  }
-
-  .tag-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 16px;
-  }
-
-  .scholar-link {
-    margin-top: 32px;
-  }
-
-  .contact-panel {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 40px;
-    align-items: start;
-  }
-
-  .contact-box {
-    padding: 32px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: var(--paper);
-  }
-
-  .contact-box p {
-    color: var(--ink-soft);
-  }
-
-  .email-link {
-    display: inline-flex;
-    margin-top: 24px;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--accent);
-    border-bottom: 1px solid var(--line-strong);
-    padding-bottom: 2px;
-  }
-
-  .email-link:hover {
-    border-bottom-color: var(--accent);
-  }
-
-  .links {
-    display: grid;
-    gap: 12px;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 13px;
-  }
-
-  .links a,
-  .links span {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    min-height: 48px;
-    padding: 0 20px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: var(--paper);
-    color: var(--ink-soft);
-    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-  }
-
-  .links a::after {
-    content: "→";
-    color: var(--muted-2);
-    transition: transform 0.2s ease;
-  }
-
-  .links a:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent-soft);
-    color: var(--accent);
-  }
-
-  .links a:hover::after {
-    transform: translateX(4px);
-    color: var(--accent);
-  }
-
-  .links span {
-    color: var(--muted-2);
-    cursor: not-allowed;
-    background: var(--paper-soft);
-  }
-
-  .links span::after {
-    content: "soon";
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted-2);
-  }
-
-  footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 60px 0 80px;
-    border-top: 1px solid var(--line);
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12px;
-    line-height: 1.6;
-    letter-spacing: 0.02em;
-    color: var(--muted);
-  }
-
-  .footer-mark {
-    color: var(--accent);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
-    border-radius: 4px;
-  }
-
-  @media (max-width: 980px) {
-    .hero {
-      grid-template-columns: 1fr;
-      gap: 40px;
-      padding: 60px 0 40px;
-    }
-
-    .section-grid {
-      grid-template-columns: 1fr;
-      gap: 32px;
-    }
-
-    .section-kicker {
-      position: static;
-    }
-
-    .section-card {
-      padding: 40px 0;
-    }
-
-    .research-feature {
-      grid-template-columns: 1fr;
-    }
-
-    .project-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .contact-panel {
-      grid-template-columns: 1fr;
-    }
-
-    .toolkit {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 720px) {
-    body {
-      font-size: 17px;
-    }
-
-    .site-shell,
-    .nav-inner {
-      width: min(calc(100% - 32px), var(--maxw));
-    }
-
-    .nav-inner {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 16px;
-      padding: 20px 0;
-    }
-
-    nav ul {
-      width: 100%;
-      justify-content: flex-start;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    nav a.link {
-      padding: 0;
-      font-size: 13px;
-    }
-
-    nav a.link:hover {
-      background: transparent;
-    }
-
-    .brand-role {
-      display: none;
-    }
-
-    h1 {
-      font-size: clamp(3rem, 14vw, 4.5rem);
-    }
-
-    .hero-actions {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .button {
-      width: 100%;
-    }
-
-    .hero-card {
-      min-height: 440px;
-    }
-
-    .science-visual {
-      inset: 20px 16px 140px;
-    }
-
-    .metric-row {
-      grid-template-columns: 1fr;
-    }
-
-    .metric {
-      min-height: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-    }
-
-    .metric span {
-      margin-top: 0;
-      text-align: right;
-    }
-
-    .toolkit {
-      grid-template-columns: 1fr;
-    }
-
-    .research-feature,
-    .research-item,
-    .project-card,
-    .pub,
-    .contact-box {
-      padding: 24px;
-    }
-
-    .research-figure {
-      min-height: 260px;
-    }
-
-    footer {
-      flex-direction: column;
-      padding-bottom: 60px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-      animation: none !important;
-      transition: none !important;
-    }
-  }
+:root{
+  --bg:#fdfcf8;
+  --ink:#15161a;
+  --ink-soft:#33352f;
+  --muted:#6a6c64;
+  --line:#e4e0d6;
+  --accent:#2c4d37;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --measure:64ch;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14150f;
+    --ink:#eeece3;
+    --ink-soft:#d6d3c8;
+    --muted:#95968c;
+    --line:#2b2c25;
+    --accent:#9cbfa6;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:19px;
+  line-height:1.6;
+  font-synthesis-weight:none;
+  -webkit-font-smoothing:antialiased;
+}
+
+@media (max-width:640px){ body{font-size:17.5px} }
+
+a{color:inherit;text-decoration:none}
+
+p a,.prose a{
+  color:var(--accent);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.skip-link{
+  position:absolute;left:-9999px;top:0;
+  background:var(--bg);color:var(--ink);
+  padding:.6rem 1rem;font-family:var(--mono);font-size:.8rem;z-index:10;
+}
+.skip-link:focus{left:0}
+
+.wrap{
+  max-width:1080px;
+  margin:0 auto;
+  padding:0 clamp(1.25rem,5vw,3.5rem);
+}
+
+/* ---------- header ---------- */
+
+.topbar{
+  position:sticky;top:0;z-index:5;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+
+.topbar .wrap{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:2rem;padding-top:.95rem;padding-bottom:.95rem;
+}
+
+.brand{
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;
+  text-transform:uppercase;white-space:nowrap;
+}
+
+nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+
+nav a{
+  font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;color:var(--muted);
+  padding-bottom:2px;border-bottom:1px solid transparent;
+}
+nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+
+@media (max-width:720px){
+  .topbar{position:static}
+  .topbar .wrap{flex-direction:column;align-items:flex-start;gap:.5rem;padding-top:.8rem;padding-bottom:.8rem}
+  .brand{font-size:.72rem}
+  nav ul{gap:.95rem}
+  nav a{font-size:.68rem;letter-spacing:.04em}
+}
+
+/* ---------- section rhythm ---------- */
+
+section{border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+
+.grid{
+  display:grid;
+  grid-template-columns:150px minmax(0,1fr);
+  gap:clamp(1.5rem,5vw,4rem);
+  padding:clamp(3.5rem,8vw,6.5rem) 0;
+}
+
+@media (max-width:820px){
+  .grid{grid-template-columns:1fr;gap:1.5rem;padding:3.25rem 0}
+}
+
+.label{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted);
+  position:sticky;top:6.5rem;align-self:start;
+}
+@media (max-width:820px){ .label{position:static} }
+
+h1,h2,h3{font-weight:500;margin:0;line-height:1.15;letter-spacing:-.015em}
+
+.prose{max-width:var(--measure)}
+.prose p{margin:0 0 1.25em}
+.prose p:last-child{margin-bottom:0}
+
+/* ---------- hero ---------- */
+
+.hero{padding:clamp(4rem,10vw,8rem) 0 clamp(3rem,7vw,5rem)}
+
+.hero h1{
+  font-size:clamp(2.9rem,8vw,5.2rem);
+  line-height:1.02;
+  margin:0 0 1.5rem;
+}
+
+.hero .lede{
+  font-size:clamp(1.15rem,2.4vw,1.4rem);
+  line-height:1.5;
+  max-width:34ch;
+  color:var(--ink-soft);
+  margin:0 0 2.25rem;
+}
+
+.hero-cols{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  gap:clamp(2rem,6vw,5rem);
+  align-items:center;
+}
+@media (max-width:900px){ .hero-cols{grid-template-columns:1fr;gap:3rem} }
+
+.actions{display:flex;gap:1.75rem;align-items:baseline;flex-wrap:wrap;margin-bottom:2.5rem}
+
+.cta{
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:4px;
+}
+.cta:hover{opacity:.7}
+
+.actions .plain{
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;
+  color:var(--muted);border-bottom:1px solid transparent;padding-bottom:4px;
+}
+.actions .plain:hover{color:var(--ink);border-bottom-color:var(--line)}
+
+.stack{
+  font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;
+  color:var(--muted);line-height:2;
+}
+
+/* ---------- figures ---------- */
+
+figure{margin:0}
+
+figure svg{display:block;width:100%;height:auto}
+
+figcaption{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;
+  color:var(--muted);margin-top:1rem;line-height:1.7;
+}
+
+.trace{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.trace.hi{stroke:var(--accent)}
+.rule{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.svg-label{font-family:var(--mono);font-size:11px;fill:var(--muted);letter-spacing:.06em}
+.diagram{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.diagram.acc{stroke:var(--accent)}
+.dot{fill:var(--accent)}
+
+/* ---------- lists ---------- */
+
+.rows{border-top:1px solid var(--line);margin-top:2.75rem}
+
+.row{
+  border-bottom:1px solid var(--line);
+  padding:1.35rem 0;
+  display:grid;
+  grid-template-columns:140px minmax(0,1fr);
+  gap:1.5rem;
+}
+@media (max-width:640px){ .row{grid-template-columns:1fr;gap:.35rem} }
+
+.row dt,.row .k{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);padding-top:.35rem;
+}
+.row dd,.row .v{margin:0;font-size:1rem;color:var(--ink-soft)}
+
+.sublabel{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted);margin:3rem 0 0;
+}
+
+.items{margin-top:3rem}
+
+.item{padding:2rem 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:0}
+.item:last-child{padding-bottom:0}
+
+.item h3{font-size:1.3rem;margin-bottom:.5rem}
+
+.item .meta{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:.85rem;
+}
+
+.item p{margin:0;max-width:var(--measure);color:var(--ink-soft);font-size:1rem}
+
+.item .more{
+  display:inline-block;margin-top:.9rem;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;
+  color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:3px;
+}
+.item .more:hover{border-bottom-color:var(--accent)}
+
+.item .status{
+  display:inline-block;margin-top:.9rem;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--muted);
+}
+
+/* ---------- publications ---------- */
+
+.pub{padding:1.75rem 0;border-top:1px solid var(--line)}
+.pub:first-child{border-top:0;padding-top:0}
+
+.pub .title{font-size:1.12rem;line-height:1.35;max-width:var(--measure)}
+
+.pub .cite{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;
+  color:var(--muted);margin-top:.55rem;
+}
+
+.pub .finding{margin:.65rem 0 0;font-size:.96rem;color:var(--ink-soft);max-width:var(--measure)}
+
+/* ---------- research feature ---------- */
+
+.feature{
+  display:grid;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:clamp(2rem,5vw,3.5rem);
+  align-items:center;
+}
+@media (max-width:820px){ .feature{grid-template-columns:1fr} }
+
+.feature h3{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;margin-bottom:1rem}
+.feature p{margin:0 0 1em;max-width:52ch;color:var(--ink-soft);font-size:1rem}
+
+/* ---------- contact ---------- */
+
+.email{
+  display:inline-block;margin-top:1.5rem;
+  font-size:clamp(1.3rem,3.5vw,2rem);
+  color:var(--accent);
+  border-bottom:1px solid var(--line);padding-bottom:.2rem;
+}
+.email:hover{border-bottom-color:var(--accent)}
+
+.links{
+  display:flex;gap:1.75rem;flex-wrap:wrap;margin-top:2.5rem;
+  font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;
+}
+.links a{color:var(--muted);border-bottom:1px solid transparent;padding-bottom:3px}
+.links a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+
+/* ---------- footer ---------- */
+
+footer{
+  border-top:1px solid var(--line);
+  padding:2.5rem 0 3.5rem;
+  display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;color:var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 </style>
 
 <script type="application/ld+json">
@@ -1001,26 +335,32 @@ HTML
   "@type": "Person",
   "name": "Nasim Mortazavi",
   "jobTitle": "Computational Scientist",
+  "url": "https://nasim-mortazavi.github.io/",
   "email": "mailto:nmortaza@uwo.ca",
+  "affiliation": {
+    "@type": "Organization",
+    "name": "Western University — Robarts Research Institute, Schulich School of Medicine & Dentistry"
+  },
+  "alumniOf": {
+    "@type": "Organization",
+    "name": "Western University"
+  },
   "sameAs": [
     "https://scholar.google.com/citations?user=CeyVQJ0AAAAJ&hl=en",
     "https://github.com/Nasim-photon",
-    "https://twitter.com/NasimMortazavi",
-    "https://www.linkedin.com/in/nasimmortazavi"
+    "https://github.com/Nasim-Mortazavi",
+    "https://www.linkedin.com/in/nasimmortazavi",
+    "https://twitter.com/NasimMortazavi"
   ],
   "knowsAbout": [
     "Computational neuroscience",
-    "AI for health",
-    "Human hippocampus",
-    "Sharp-wave ripples",
-    "Associative memory",
-    "Spatial learning",
-    "Intracranial SEEG",
+    "Intracranial EEG (SEEG)",
+    "Hippocampal sharp-wave ripples",
+    "Associative memory and spatial learning",
+    "Mixed-effects modelling",
     "Signal processing",
-    "Mixed-effects modeling",
-    "Machine learning",
     "Deep learning",
-    "Scientific visualization"
+    "Health data science"
   ]
 }
 </script>
@@ -1030,421 +370,195 @@ HTML
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="topbar">
-  <div class="nav-inner">
-    <a class="brand" href="#top" aria-label="Nasim Mortazavi home">
-      <span class="brand-mark">NM</span>
-      <span class="brand-text">
-        <span class="brand-name">Nasim Mortazavi</span>
-        <span class="brand-role">Computational Scientist · Neuroscience & AI for Health</span>
-      </span>
-    </a>
-
-    <nav aria-label="Primary navigation">
+  <div class="wrap">
+    <a class="brand" href="#top">Nasim Mortazavi</a>
+    <nav aria-label="Primary">
       <ul>
-        <li><a class="link" href="#about">About</a></li>
-        <li><a class="link" href="#research">Research</a></li>
-        <li><a class="link" href="#projects">Projects</a></li>
-        <li><a class="link" href="#publications">Publications</a></li>
-        <li><a class="link" href="#contact">Contact</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<main id="main" class="site-shell">
-  <div id="top"></div>
+<main id="main">
+  <span id="top"></span>
 
-  <section class="hero" aria-label="Introduction">
-    <div>
-      <div class="eyebrow">Computational Scientist · AI for Health</div>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-cols">
+      <div>
+        <h1>Nasim<br>Mortazavi</h1>
 
-      <h1>
-        Nasim
-        <span class="hero-title-break">Mortazavi</span>
-      </h1>
+        <p class="lede">
+          I build and validate computational tools for noisy human biosignals — intracranial
+          recordings, behaviour, and clinical data.
+        </p>
 
-      <p class="subtitle">
-        I work at the intersection of human neuroscience, health data, and AI —
-        building computational tools to understand complex biological signals and
-        <span class="accent">serve human health with scientific rigor.</span>
-      </p>
+        <div class="actions">
+          <a class="cta" href="#research">Research</a>
+          <a class="plain" href="#projects">Projects</a>
+          <!-- TODO: add cv.pdf to this repo, then uncomment this line. -->
+          <!-- <a class="plain" href="cv.pdf">CV</a> -->
+          <a class="plain" href="mailto:nmortaza@uwo.ca">Email</a>
+        </div>
 
-      <div class="hero-actions">
-        <a class="button primary" href="#projects">View projects</a>
-        <a class="button secondary" href="https://github.com/Nasim-photon" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="button secondary" href="mailto:nmortaza@uwo.ca">Contact</a>
+        <p class="stack">
+          Python · R · MATLAB<br>
+          PyTorch · FieldTrip · lme4
+        </p>
       </div>
 
-      <div class="hero-tags" aria-label="Core technical skills">
-        <span>Python</span>
-        <span>R</span>
-        <span>MATLAB</span>
-        <span>Signal processing</span>
-        <span>GLMMs</span>
-        <span>Deep learning</span>
-        <span>SEEG</span>
-        <span>Scientific visualization</span>
-      </div>
-    </div>
-
-    <aside class="hero-card" aria-label="Scientific and computational visual summary">
-      <div class="science-visual" aria-hidden="true">
-        <svg viewBox="0 0 540 450" role="img" aria-label="Abstract hippocampus, ripple, and AI health data visualization">
-          <defs>
-            <linearGradient id="hippoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#2c4d37" stop-opacity=".95"/>
-              <stop offset="55%" stop-color="#5b7a60" stop-opacity=".76"/>
-              <stop offset="100%" stop-color="#91683c" stop-opacity=".72"/>
-            </linearGradient>
-
-            <linearGradient id="dataGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#2c4d37" stop-opacity=".82"/>
-              <stop offset="100%" stop-color="#91683c" stop-opacity=".82"/>
-            </linearGradient>
-
-            <radialGradient id="softGlow" cx="50%" cy="48%" r="52%">
-              <stop offset="0%" stop-color="#5b7a60" stop-opacity=".15"/>
-              <stop offset="100%" stop-color="#5b7a60" stop-opacity="0"/>
-            </radialGradient>
-
-            <filter id="blurGlow" x="-40%" y="-40%" width="180%" height="180%">
-              <feGaussianBlur stdDeviation="9" result="blur"/>
-              <feMerge>
-                <feMergeNode in="blur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
-            </filter>
-          </defs>
-
-          <circle cx="245" cy="205" r="176" fill="url(#softGlow)"/>
-
-          <path
-            d="M145 255
-               C95 230 78 178 106 137
-               C136 92 204 82 263 105
-               C320 128 374 124 412 160
-               C450 196 436 254 386 288
-               C334 322 256 318 208 294
-               C184 282 166 267 145 255Z"
-            fill="none"
-            stroke="url(#hippoGradient)"
-            stroke-width="18"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            opacity=".9"
-            filter="url(#blurGlow)"
-          />
-
-          <path
-            d="M153 250
-               C110 228 96 184 120 148
-               C146 109 205 102 258 122
-               C313 143 367 141 398 170
-               C431 201 418 248 374 276
-               C326 306 258 302 216 281
-               C194 270 175 258 153 250Z"
-            fill="none"
-            stroke="#fdfcf8"
-            stroke-width="7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            opacity=".85"
-          />
-
-          <path
-            class="draw-line"
-            d="M70 215
-               C86 215 86 187 102 187
-               C118 187 118 244 134 244
-               C150 244 150 174 166 174
-               C182 174 182 256 198 256
-               C214 256 214 166 230 166
-               C246 166 246 256 262 256
-               C278 256 278 174 294 174
-               C310 174 310 244 326 244
-               C342 244 342 188 358 188
-               C374 188 374 219 390 219
-               C406 219 406 211 430 211"
-            fill="none"
-            stroke="#2c4d37"
-            stroke-width="5"
-            stroke-linecap="round"
-            opacity=".92"
-          />
-
-          <path
-            d="M70 215 H430"
-            fill="none"
-            stroke="#d1cbc0"
-            stroke-width="1.2"
-            stroke-dasharray="5 8"
-            opacity=".9"
-          />
-
-          <g fill="#2c4d37">
-            <circle cx="148" cy="253" r="5"/>
-            <circle cx="264" cy="104" r="5"/>
-            <circle cx="384" cy="288" r="5"/>
-          </g>
-
-          <g stroke="#2c4d37" stroke-width="2" opacity=".76">
-            <line x1="148" y1="253" x2="118" y2="318"/>
-            <line x1="264" y1="104" x2="275" y2="54"/>
-            <line x1="384" y1="288" x2="427" y2="332"/>
-          </g>
-
-          <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#666666">
-            <text x="92" y="339">CA1 / SEEG</text>
-            <text x="246" y="45">Ripple signal</text>
-            <text x="386" y="353">Memory</text>
-          </g>
-
-          <g transform="translate(76 356)">
-            <rect x="0" y="0" width="82" height="34" rx="6" fill="#fdfcf8" stroke="#e6e2d8"/>
-            <rect x="102" y="0" width="82" height="34" rx="6" fill="#fdfcf8" stroke="#e6e2d8"/>
-            <rect x="204" y="0" width="82" height="34" rx="6" fill="#fdfcf8" stroke="#e6e2d8"/>
-            <rect x="306" y="0" width="82" height="34" rx="6" fill="#fdfcf8" stroke="#e6e2d8"/>
-
-            <path d="M82 17 H102" stroke="url(#dataGradient)" stroke-width="2"/>
-            <path d="M184 17 H204" stroke="url(#dataGradient)" stroke-width="2"/>
-            <path d="M286 17 H306" stroke="url(#dataGradient)" stroke-width="2"/>
-
-            <text x="19" y="22" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2c4d37">Signal</text>
-            <text x="124" y="22" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2c4d37">Model</text>
-            <text x="224" y="22" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2c4d37">AI</text>
-            <text x="324" y="22" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2c4d37">Health</text>
-          </g>
+      <figure>
+        <svg viewBox="0 0 640 250" role="img" aria-label="A simulated hippocampal sharp-wave ripple: broadband local field potential above, the same signal band-pass filtered between 80 and 150 hertz below.">
+          <polyline class="trace" points="0.0,65.0 1.6,66.0 3.2,67.0 4.8,67.8 6.4,68.5 8.0,69.0 9.6,69.6 11.2,70.2 12.8,70.8 14.4,71.4 16.0,72.2 17.6,72.9 19.2,73.4 20.8,73.8 22.4,74.0 24.0,74.0 25.6,74.1 27.2,74.3 28.8,74.5 30.4,74.9 32.0,75.2 33.6,75.6 35.2,76.1 36.8,76.3 38.4,76.2 40.1,76.1 41.7,76.2 43.3,76.6 44.9,77.0 46.5,77.2 48.1,77.4 49.7,77.5 51.3,77.7 52.9,77.8 54.5,77.9 56.1,77.9 57.7,78.0 59.3,78.1 60.9,78.5 62.5,78.8 64.1,79.1 65.7,79.4 67.3,79.6 68.9,79.9 70.5,79.8 72.1,79.9 73.7,80.1 75.3,80.2 76.9,80.5 78.5,80.8 80.1,81.0 81.7,81.1 83.3,81.3 84.9,81.4 86.5,81.4 88.1,81.3 89.7,81.3 91.3,81.6 92.9,81.7 94.5,81.9 96.1,82.3 97.7,82.4 99.3,82.4 100.9,82.5 102.5,82.9 104.1,83.2 105.7,83.2 107.3,83.0 108.9,82.9 110.5,83.1 112.1,83.6 113.7,83.9 115.3,84.0 116.9,84.0 118.5,84.0 120.2,83.8 121.8,83.6 123.4,83.5 125.0,83.2 126.6,83.3 128.2,83.7 129.8,83.9 131.4,84.2 133.0,84.6 134.6,84.7 136.2,84.7 137.8,84.6 139.4,84.8 141.0,85.1 142.6,85.2 144.2,85.3 145.8,85.5 147.4,85.7 149.0,85.8 150.6,85.9 152.2,85.9 153.8,85.8 155.4,85.9 157.0,85.9 158.6,85.8 160.2,85.7 161.8,85.6 163.4,85.4 165.0,85.4 166.6,85.6 168.2,85.7 169.8,85.9 171.4,85.9 173.0,85.8 174.6,85.9 176.2,86.3 177.8,86.6 179.4,86.8 181.0,87.0 182.6,86.8 184.2,86.4 185.8,86.2 187.4,86.4 189.0,86.4 190.6,86.3 192.2,86.4 193.8,86.5 195.4,86.2 197.0,85.9 198.6,85.7 200.3,85.6 201.9,85.6 203.5,85.7 205.1,85.8 206.7,86.0 208.3,86.3 209.9,86.6 211.5,86.9 213.1,87.1 214.7,87.3 216.3,87.7 217.9,87.9 219.5,87.9 221.1,87.8 222.7,87.9 224.3,88.0 225.9,88.3 227.5,88.7 229.1,88.9 230.7,89.2 232.3,89.5 233.9,89.8 235.5,90.0 237.1,90.3 238.7,90.6 240.3,90.9 241.9,91.1 243.5,91.6 245.1,92.2 246.7,92.4 248.3,92.0 249.9,91.5 251.5,91.5 253.1,92.1 254.7,93.4 256.3,94.7 257.9,95.7 259.5,96.2 261.1,96.0 262.7,94.7 264.3,93.0 265.9,92.3 267.5,93.4 269.1,96.2 270.7,99.8 272.3,102.9 273.9,104.1 275.5,102.5 277.1,98.4 278.7,93.8 280.4,91.6 282.0,93.5 283.6,99.1 285.2,106.3 286.8,112.5 288.4,114.3 290.0,109.8 291.6,101.1 293.2,92.1 294.8,87.3 296.4,89.8 298.0,99.4 299.6,112.1 301.2,122.2 302.8,124.3 304.4,117.2 306.0,103.7 307.6,89.8 309.2,82.5 310.8,85.6 312.4,98.2 314.0,114.7 315.6,127.2 317.2,129.8 318.8,121.1 320.4,105.1 322.0,89.0 323.6,80.4 325.2,82.9 326.8,95.3 328.4,111.4 330.0,123.7 331.6,126.7 333.2,119.1 334.8,104.8 336.4,90.9 338.0,83.2 339.6,84.8 341.2,94.0 342.8,105.7 344.4,114.5 346.0,116.5 347.6,111.0 349.2,101.0 350.8,91.5 352.4,86.2 354.0,86.6 355.6,91.5 357.2,97.7 358.8,102.3 360.5,103.1 362.1,99.7 363.7,94.2 365.3,89.3 366.9,86.5 368.5,86.1 370.1,87.8 371.7,90.4 373.3,92.0 374.9,91.8 376.5,90.2 378.1,87.7 379.7,85.4 381.3,84.1 382.9,83.7 384.5,84.0 386.1,84.7 387.7,84.9 389.3,84.4 390.9,83.3 392.5,82.2 394.1,81.0 395.7,80.2 397.3,79.6 398.9,79.2 400.5,79.1 402.1,78.9 403.7,78.2 405.3,77.4 406.9,76.7 408.5,76.1 410.1,75.6 411.7,75.2 413.3,74.9 414.9,74.6 416.5,74.1 418.1,73.5 419.7,73.3 421.3,73.2 422.9,72.7 424.5,72.2 426.1,72.0 427.7,71.7 429.3,71.2 430.9,70.7 432.5,70.6 434.1,70.3 435.7,69.8 437.3,69.1 438.9,68.8 440.6,68.6 442.2,68.4 443.8,68.2 445.4,68.1 447.0,67.9 448.6,67.9 450.2,67.9 451.8,67.8 453.4,67.6 455.0,67.1 456.6,66.5 458.2,66.0 459.8,65.9 461.4,65.8 463.0,65.5 464.6,65.2 466.2,64.9 467.8,64.6 469.4,64.6 471.0,64.6 472.6,64.5 474.2,64.0 475.8,63.3 477.4,62.8 479.0,62.5 480.6,62.2 482.2,62.0 483.8,61.6 485.4,61.2 487.0,61.0 488.6,60.8 490.2,60.6 491.8,60.4 493.4,60.6 495.0,60.8 496.6,60.7 498.2,60.6 499.8,60.4 501.4,60.2 503.0,60.0 504.6,59.8 506.2,59.5 507.8,59.3 509.4,59.1 511.0,59.0 512.6,58.8 514.2,58.4 515.8,58.3 517.4,58.5 519.0,58.6 520.7,58.1 522.3,57.7 523.9,58.0 525.5,58.1 527.1,57.7 528.7,57.4 530.3,57.1 531.9,57.0 533.5,56.9 535.1,56.7 536.7,56.5 538.3,56.5 539.9,56.4 541.5,56.2 543.1,55.8 544.7,55.4 546.3,55.1 547.9,54.8 549.5,54.8 551.1,54.6 552.7,54.2 554.3,54.0 555.9,53.8 557.5,53.6 559.1,53.4 560.7,53.3 562.3,53.4 563.9,53.6 565.5,53.8 567.1,53.7 568.7,53.7 570.3,53.6 571.9,53.3 573.5,53.0 575.1,52.9 576.7,53.0 578.3,53.0 579.9,52.8 581.5,52.8 583.1,52.9 584.7,53.1 586.3,53.2 587.9,53.5 589.5,53.8 591.1,54.1 592.7,54.2 594.3,54.3 595.9,54.4 597.5,54.4 599.1,54.5 600.8,54.6 602.4,54.6 604.0,54.8 605.6,55.0 607.2,55.1 608.8,55.2 610.4,55.4 612.0,55.8 613.6,56.0 615.2,56.2 616.8,56.6 618.4,56.9 620.0,57.4 621.6,58.1 623.2,58.6 624.8,58.8 626.4,58.9 628.0,59.1 629.6,59.4 631.2,59.9 632.8,60.6 634.4,61.1 636.0,61.6 637.6,62.4 639.2,63.6"/>
+          <polyline class="trace hi" points="0.0,196.0 1.6,196.3 3.2,196.5 4.8,196.5 6.4,196.3 8.0,196.0 9.6,195.7 11.2,195.5 12.8,195.5 14.4,195.7 16.0,196.0 17.6,196.3 19.2,196.5 20.8,196.5 22.4,196.3 24.0,196.0 25.6,195.7 27.2,195.5 28.8,195.5 30.4,195.8 32.0,196.1 33.6,196.4 35.2,196.5 36.8,196.4 38.4,196.1 40.1,195.8 41.7,195.6 43.3,195.6 44.9,195.8 46.5,196.1 48.1,196.2 49.7,196.3 51.3,196.3 52.9,196.1 54.5,195.9 56.1,195.8 57.7,195.7 59.3,195.7 60.9,195.8 62.5,196.0 64.1,196.2 65.7,196.3 67.3,196.3 68.9,196.2 70.5,196.0 72.1,195.8 73.7,195.6 75.3,195.6 76.9,195.8 78.5,196.0 80.1,196.3 81.7,196.4 83.3,196.4 84.9,196.2 86.5,196.0 88.1,195.8 89.7,195.7 91.3,195.7 92.9,195.8 94.5,195.9 96.1,196.0 97.7,196.1 99.3,196.2 100.9,196.3 102.5,196.3 104.1,196.2 105.7,195.9 107.3,195.7 108.9,195.5 110.5,195.5 112.1,195.7 113.7,196.1 115.3,196.4 116.9,196.6 118.5,196.5 120.2,196.3 121.8,195.9 123.4,195.6 125.0,195.4 126.6,195.5 128.2,195.8 129.8,196.1 131.4,196.4 133.0,196.5 134.6,196.4 136.2,196.2 137.8,195.9 139.4,195.8 141.0,195.7 142.6,195.8 144.2,195.9 145.8,196.1 147.4,196.1 149.0,196.1 150.6,196.0 152.2,196.0 153.8,196.0 155.4,196.1 157.0,196.1 158.6,196.0 160.2,195.9 161.8,195.9 163.4,195.9 165.0,196.0 166.6,196.1 168.2,196.2 169.8,196.1 171.4,195.9 173.0,195.7 174.6,195.7 176.2,195.9 177.8,196.2 179.4,196.5 181.0,196.4 182.6,196.2 184.2,195.8 185.8,195.5 187.4,195.5 189.0,195.7 190.6,196.0 192.2,196.3 193.8,196.5 195.4,196.3 197.0,196.1 198.6,195.9 200.3,195.8 201.9,195.8 203.5,195.9 205.1,196.0 206.7,196.0 208.3,195.9 209.9,195.9 211.5,196.0 213.1,196.1 214.7,196.2 216.3,196.2 217.9,196.1 219.5,196.0 221.1,195.8 222.7,195.8 224.3,195.8 225.9,195.9 227.5,196.0 229.1,196.1 230.7,196.2 232.3,196.2 233.9,196.1 235.5,195.9 237.1,195.7 238.7,195.7 240.3,195.8 241.9,196.2 243.5,196.6 245.1,196.8 246.7,196.5 248.3,195.8 249.9,194.9 251.5,194.3 253.1,194.5 254.7,195.7 256.3,197.4 257.9,198.9 259.5,199.3 261.1,197.9 262.7,195.1 264.3,192.0 265.9,190.3 267.5,191.1 269.1,194.8 270.7,200.0 272.3,204.3 273.9,205.2 275.5,201.5 277.1,194.2 278.7,186.3 280.4,181.9 282.0,183.9 283.6,192.5 285.2,204.3 286.8,213.8 288.4,215.8 290.0,208.1 291.6,193.3 293.2,177.9 294.8,169.6 296.4,173.3 298.0,188.6 299.6,209.0 301.2,225.0 302.8,228.3 304.4,216.3 306.0,193.7 307.6,170.8 309.2,158.6 310.8,163.5 312.4,183.9 314.0,210.7 315.6,231.4 317.2,235.9 318.8,222.0 320.4,196.0 322.0,170.0 323.6,156.1 325.2,160.7 326.8,181.3 328.4,208.0 330.0,228.3 331.6,233.2 333.2,221.1 334.8,198.4 336.4,176.0 338.0,164.0 339.6,167.1 341.2,182.8 342.8,203.0 344.4,218.3 346.0,222.2 347.6,214.2 349.2,199.1 350.8,184.4 352.4,176.6 354.0,178.3 355.6,187.5 357.2,199.0 358.8,207.6 360.5,209.8 362.1,205.7 363.7,198.1 365.3,190.9 366.9,187.1 368.5,187.9 370.1,192.0 371.7,197.1 373.3,200.7 374.9,201.6 376.5,199.9 378.1,196.9 379.7,194.1 381.3,192.8 382.9,193.1 384.5,194.6 386.1,196.4 387.7,197.6 389.3,197.9 390.9,197.2 392.5,196.2 394.1,195.3 395.7,194.9 397.3,195.1 398.9,195.7 400.5,196.3 402.1,196.6 403.7,196.6 405.3,196.3 406.9,195.9 408.5,195.7 410.1,195.7 411.7,195.8 413.3,196.0 414.9,196.1 416.5,196.2 418.1,196.1 419.7,196.1 421.3,196.0 422.9,196.0 424.5,195.9 426.1,195.9 427.7,195.9 429.3,195.9 430.9,196.0 432.5,196.1 434.1,196.2 435.7,196.2 437.3,196.1 438.9,196.1 440.6,195.9 442.2,195.8 443.8,195.7 445.4,195.8 447.0,195.9 448.6,196.1 450.2,196.3 451.8,196.3 453.4,196.2 455.0,196.0 456.6,195.8 458.2,195.8 459.8,195.9 461.4,195.9 463.0,196.0 464.6,196.0 466.2,196.0 467.8,196.0 469.4,196.1 471.0,196.2 472.6,196.2 474.2,196.1 475.8,195.9 477.4,195.7 479.0,195.7 480.6,195.9 482.2,196.1 483.8,196.3 485.4,196.3 487.0,196.1 488.6,195.9 490.2,195.7 491.8,195.8 493.4,195.9 495.0,196.1 496.6,196.2 498.2,196.2 499.8,196.0 501.4,195.9 503.0,195.8 504.6,195.9 506.2,196.0 507.8,196.1 509.4,196.1 511.0,196.1 512.6,196.0 514.2,196.0 515.8,195.9 517.4,196.0 519.0,196.0 520.7,196.0 522.3,196.0 523.9,196.1 525.5,196.1 527.1,196.1 528.7,196.0 530.3,195.9 531.9,195.8 533.5,195.8 535.1,195.9 536.7,196.1 538.3,196.2 539.9,196.2 541.5,196.1 543.1,195.9 544.7,195.8 546.3,195.7 547.9,195.8 549.5,196.0 551.1,196.2 552.7,196.3 554.3,196.3 555.9,196.1 557.5,195.9 559.1,195.7 560.7,195.6 562.3,195.8 563.9,196.0 565.5,196.2 567.1,196.3 568.7,196.2 570.3,196.1 571.9,195.9 573.5,195.8 575.1,195.9 576.7,195.9 578.3,196.0 579.9,196.1 581.5,196.0 583.1,195.9 584.7,195.9 586.3,195.9 587.9,196.0 589.5,196.1 591.1,196.2 592.7,196.1 594.3,196.1 595.9,195.9 597.5,195.8 599.1,195.8 600.8,195.8 602.4,195.9 604.0,196.0 605.6,196.1 607.2,196.2 608.8,196.3 610.4,196.2 612.0,196.1 613.6,195.9 615.2,195.7 616.8,195.7 618.4,195.8 620.0,195.9 621.6,196.1 623.2,196.2 624.8,196.2 626.4,196.2 628.0,196.1 629.6,196.0 631.2,195.9 632.8,195.9 634.4,195.9 636.0,195.9 637.6,195.9 639.2,196.0"/>
+          <line class="rule" x1="0" y1="240" x2="160" y2="240"/>
+          <text class="svg-label" x="0" y="26">LFP  1–300 Hz</text>
+          <text class="svg-label" x="0" y="144">BAND-PASS  80–150 Hz</text>
+          <text class="svg-label" x="0" y="234">100 ms</text>
         </svg>
-      </div>
-
-      <div class="hero-card-label">
-        <div class="label-top">
-          <span>Human data · AI · health</span>
-          <span class="label-line"></span>
-        </div>
-
-        <div class="metric-row">
-          <div class="metric">
-            <strong>SEEG</strong>
-            <span>Human neural signals</span>
-          </div>
-
-          <div class="metric">
-            <strong>Models</strong>
-            <span>Statistical & ML tools</span>
-          </div>
-
-          <div class="metric">
-            <strong>Health</strong>
-            <span>Human-centered AI</span>
-          </div>
-        </div>
-      </div>
-    </aside>
-  </section>
-
-  <section id="about" class="section-card">
-    <div class="section-grid">
-      <div class="section-kicker">
-        <h2>About</h2>
-        <p class="section-note">
-          Physics-trained, neuroscience-driven, and computationally focused.
-        </p>
-      </div>
-
-      <div class="prose">
-        <p>
-          I am a computational scientist trained across physics, neuroscience, and data-driven modeling.
-          My work is guided by a long-standing fascination with how complex systems work — from physical
-          systems to the human brain — and by the belief that rigorous science and modern AI can be used
-          to improve human life.
-        </p>
-
-        <p>
-          My current research studies human associative memory using intracranial SEEG recordings from
-          the hippocampus, with a focus on sharp-wave ripples, spatial learning, and statistical modeling
-          of neural and behavioral data.
-        </p>
-
-        <p>
-          Beyond academic neuroscience, I build computational tools for health-related data: reproducible
-          analysis pipelines, mixed-effects models, machine-learning workflows, neural-signal classifiers,
-          and interactive visualization tools. I am interested in AI not as a trend, but as a scientific
-          tool — one that can help make complex biological and clinical data more useful, interpretable,
-          and actionable for human health.
-        </p>
-
-        <div class="toolkit" aria-label="Technical toolkit">
-          <div class="tool">
-            <strong>Programming</strong>
-            Python · R · MATLAB
-          </div>
-
-          <div class="tool">
-            <strong>Modeling</strong>
-            GLMMs · statistics · inference
-          </div>
-
-          <div class="tool">
-            <strong>AI / ML</strong>
-            1D-CNNs · PyTorch · agents
-          </div>
-
-          <div class="tool">
-            <strong>Neural data</strong>
-            SEEG · ripples · FieldTrip
-          </div>
-        </div>
-      </div>
+        <figcaption>
+          Sharp-wave ripple, simulated for illustration — the event class my detection
+          pipelines are built to find in human CA1.
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <section id="research" class="section-card">
-    <div class="section-grid">
-      <div class="section-kicker">
-        <h2>Academic Research</h2>
-        <p class="section-note">
-          Human hippocampal dynamics, associative memory, and learning circuitry.
-        </p>
-      </div>
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap grid">
+      <p class="label">About</p>
 
       <div>
-        <div class="research-feature">
-          <div class="research-figure" aria-label="Original schematic of hippocampal learning circuitry">
-            <svg viewBox="0 0 520 420" role="img" aria-label="Human hippocampus, SEEG contacts, ripple activity, and learning circuitry">
-              <defs>
-                <linearGradient id="researchHippo" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#2c4d37" stop-opacity=".95"/>
-                  <stop offset="58%" stop-color="#5b7a60" stop-opacity=".72"/>
-                  <stop offset="100%" stop-color="#91683c" stop-opacity=".72"/>
-                </linearGradient>
+        <div class="prose">
+          <p>
+            I came to neuroscience from physics. Two master's degrees — computational physics
+            and theoretical particle physics — trained me in inverse problems, signal estimation,
+            and model comparison. I now apply that toolkit to the human brain.
+          </p>
 
-                <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
-                  <path d="M0,0 L0,6 L9,3 z" fill="#2c4d37"/>
-                </marker>
-              </defs>
+          <p>
+            My doctoral research studies human associative memory using intracranial SEEG
+            recordings from the hippocampus of patients undergoing epilepsy monitoring. The focus
+            is sharp-wave ripples — brief, high-frequency bursts tied to memory consolidation —
+            and how they reorganize as people learn.
+          </p>
 
-              <rect x="24" y="30" width="472" height="360" rx="12" fill="#fdfcf8" stroke="#e6e2d8"/>
+          <p>
+            Alongside the neuroscience I build the software the science needs: reproducible
+            analysis pipelines, mixed-effects models, neural-signal classifiers, and interactive
+            visualization tools for data that is noisy, hierarchical, and expensive to collect.
+          </p>
+        </div>
 
-              <text x="56" y="72" font-family="IBM Plex Mono, monospace" font-size="12" fill="#666666" letter-spacing="1">
-                HUMAN HIPPOCAMPAL LEARNING CIRCUITRY
-              </text>
+        <dl class="rows">
+          <div class="row"><dt>Programming</dt><dd>Python · R · MATLAB</dd></div>
+          <div class="row"><dt>Modelling</dt><dd>GLMMs · hierarchical models · statistical inference</dd></div>
+          <div class="row"><dt>Machine learning</dt><dd>1D-CNNs · PyTorch · imbalanced event detection</dd></div>
+          <div class="row"><dt>Neural data</dt><dd>SEEG · sharp-wave ripples · FieldTrip · HippUnfold</dd></div>
+        </dl>
 
-              <path
-                d="M126 216
-                   C86 194 74 152 96 120
-                   C121 84 172 79 219 96
-                   C264 112 307 110 337 136
-                   C368 163 359 203 324 228
-                   C284 257 223 256 185 239
-                   C164 230 147 225 126 216Z"
-                fill="none"
-                stroke="url(#researchHippo)"
-                stroke-width="16"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
+        <p class="sublabel">Background</p>
+        <dl class="rows" style="margin-top:.75rem;border-top:0">
+          <!-- TODO: add years to each line, e.g. "2021 — present". -->
+          <div class="row">
+            <dt>Doctoral</dt>
+            <dd>PhD candidate, Neuroscience — Robarts Research Institute, Schulich School of
+              Medicine &amp; Dentistry, Western University. Defence expected Summer 2026.</dd>
+          </div>
+          <div class="row">
+            <dt>Clinical</dt>
+            <dd>Graduate Student Research Assistant — Epilepsy Monitoring Unit,
+              London Health Sciences Centre.</dd>
+          </div>
+          <div class="row">
+            <dt>Earlier</dt>
+            <dd>MSc Computational Physics · MSc Theoretical Particle Physics.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
 
-              <path
-                d="M131 213
-                   C99 195 91 158 108 132
-                   C130 99 174 97 217 111
-                   C263 127 304 125 328 147
-                   C353 169 344 199 315 219
-                   C279 242 229 243 195 228
-                   C171 218 153 220 131 213Z"
-                fill="none"
-                stroke="#fdfcf8"
-                stroke-width="6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
+  <!-- ============ RESEARCH ============ -->
+  <section id="research">
+    <div class="wrap grid">
+      <p class="label">Research</p>
 
-              <g fill="#2c4d37">
-                <circle cx="139" cy="210" r="5"/>
-                <circle cx="176" cy="103" r="5"/>
-                <circle cx="232" cy="113" r="5"/>
-                <circle cx="312" cy="142" r="5"/>
+      <div>
+        <div class="feature">
+          <figure>
+            <svg viewBox="0 0 460 300" role="img" aria-label="Schematic: SEEG contacts along the hippocampal CA1 axis, ripple activity, and the binding of context, colour, and memory.">
+              <path class="diagram" d="M96 186 C60 166 50 128 70 100 C93 68 138 63 180 78 C220 92 258 90 285 113 C312 137 304 173 273 195 C237 221 183 220 149 205 C130 197 115 194 96 186Z"/>
+              <g class="dot">
+                <circle cx="108" cy="182" r="3.5"/>
+                <circle cx="141" cy="86" r="3.5"/>
+                <circle cx="191" cy="95" r="3.5"/>
+                <circle cx="262" cy="119" r="3.5"/>
               </g>
+              <text class="svg-label" x="60" y="228">SEEG CONTACTS</text>
+              <text class="svg-label" x="200" y="70">CA1</text>
 
-              <text x="122" y="268" font-family="IBM Plex Mono, monospace" font-size="12" fill="#2c4d37">SEEG contacts</text>
-              <text x="245" y="98" font-family="IBM Plex Mono, monospace" font-size="12" fill="#2c4d37">CA1</text>
+              <polyline class="diagram acc" points="40.0,268.0 41.1,268.3 42.2,268.2 43.3,267.8 44.4,267.7 45.6,268.0 46.7,268.3 47.8,268.2 48.9,267.8 50.0,267.7 51.1,268.1 52.2,268.3 53.3,268.0 54.4,267.8 55.6,267.9 56.7,268.1 57.8,268.1 58.9,268.0 60.0,267.9 61.1,267.9 62.2,268.1 63.3,268.2 64.5,268.0 65.6,267.8 66.7,267.9 67.8,268.1 68.9,268.2 70.0,268.0 71.1,267.8 72.2,267.9 73.3,268.0 74.5,268.1 75.6,268.2 76.7,268.0 77.8,267.7 78.9,267.9 80.0,268.2 81.1,268.3 82.2,267.9 83.3,267.7 84.5,267.9 85.6,268.2 86.7,268.2 87.8,268.0 88.9,267.8 90.0,268.0 91.1,268.0 92.2,268.0 93.3,268.0 94.5,268.1 95.6,268.0 96.7,267.9 97.8,268.1 98.9,268.0 100.0,267.9 101.1,268.0 102.2,268.2 103.3,268.1 104.5,267.7 105.6,267.8 106.7,268.2 107.8,268.2 108.9,267.9 110.0,267.9 111.1,268.0 112.2,268.0 113.4,268.0 114.5,268.1 115.6,268.1 116.7,267.9 117.8,267.9 118.9,268.0 120.0,268.1 121.1,268.0 122.2,267.8 123.4,267.9 124.5,268.3 125.6,268.3 126.7,267.4 127.8,267.2 128.9,268.8 130.0,269.8 131.1,267.5 132.2,264.8 133.4,267.3 134.5,272.6 135.6,271.0 136.7,262.7 137.8,261.4 138.9,272.6 140.0,278.9 141.1,266.5 142.2,253.5 143.4,263.9 144.5,283.9 145.6,279.2 146.7,254.2 147.8,250.1 148.9,276.1 150.0,289.9 151.1,268.0 152.3,246.1 153.4,259.9 154.5,285.8 155.6,281.8 156.7,257.0 157.8,252.1 158.9,271.9 160.0,282.4 161.1,269.7 162.3,257.3 163.4,263.3 164.5,274.4 165.6,273.3 166.7,265.2 167.8,263.5 168.9,268.6 170.0,271.1 171.1,268.5 172.3,266.2 173.4,267.2 174.5,268.9 175.6,268.7 176.7,267.6 177.8,267.5 178.9,268.2 180.0,268.3 181.1,268.0 182.3,267.8 183.4,268.0 184.5,268.1 185.6,268.0 186.7,268.0 187.8,267.9 188.9,268.0 190.0,268.0 191.1,268.1 192.3,268.0 193.4,267.9 194.5,267.9 195.6,268.1 196.7,268.2 197.8,268.0 198.9,267.9 200.0,268.0 201.2,268.0 202.3,268.0 203.4,268.1 204.5,268.1 205.6,267.8 206.7,267.9 207.8,268.2 208.9,268.1 210.0,267.9 211.2,268.0 212.3,268.1 213.4,268.0 214.5,267.9 215.6,268.0 216.7,268.1 217.8,268.0 218.9,268.0 220.0,268.0 221.2,268.0 222.3,268.0 223.4,268.0 224.5,267.9 225.6,268.0 226.7,268.1 227.8,268.1 228.9,267.9 230.0,267.9 231.2,268.1 232.3,268.2 233.4,267.9 234.5,267.8 235.6,268.0 236.7,268.2 237.8,268.0 238.9,267.9 240.1,268.0 241.2,268.0 242.3,268.0 243.4,268.0 244.5,268.1 245.6,268.1 246.7,268.0 247.8,267.9 248.9,267.9 250.1,268.1 251.2,268.1 252.3,268.0 253.4,267.9 254.5,267.9 255.6,268.1 256.7,268.1 257.8,268.0 258.9,268.0 260.1,267.9 261.2,268.0"/>
+              <text class="svg-label" x="278" y="274">RIPPLE ACTIVITY</text>
 
-              <path
-                d="M70 305
-                   C83 305 83 286 96 286
-                   C109 286 109 326 122 326
-                   C135 326 135 277 148 277
-                   C161 277 161 333 174 333
-                   C187 333 187 273 200 273
-                   C213 273 213 333 226 333
-                   C239 333 239 279 252 279
-                   C265 279 265 323 278 323
-                   C291 323 291 293 304 293
-                   C317 293 317 307 334 307"
-                fill="none"
-                stroke="#2c4d37"
-                stroke-width="3.5"
-                stroke-linecap="round"
-              />
-
-              <text x="70" y="358" font-family="IBM Plex Mono, monospace" font-size="12" fill="#666666">
-                sharp-wave ripple activity
-              </text>
-
-              <g>
-                <rect x="370" y="106" width="94" height="42" rx="6" fill="#fbfaf6" stroke="#e6e2d8"/>
-                <text x="391" y="132" font-family="IBM Plex Mono, monospace" font-size="11" fill="#2c4d37">Context</text>
-
-                <rect x="370" y="182" width="94" height="42" rx="6" fill="#fbfaf6" stroke="#e6e2d8"/>
-                <text x="392" y="208" font-family="IBM Plex Mono, monospace" font-size="11" fill="#2c4d37">Color</text>
-
-                <rect x="370" y="258" width="94" height="42" rx="6" fill="#fbfaf6" stroke="#e6e2d8"/>
-                <text x="390" y="284" font-family="IBM Plex Mono, monospace" font-size="11" fill="#2c4d37">Memory</text>
-
-                <path d="M330 150 C350 140 352 127 370 127" fill="none" stroke="#2c4d37" stroke-width="2" marker-end="url(#arrow)"/>
-                <path d="M330 205 C350 203 352 203 370 203" fill="none" stroke="#2c4d37" stroke-width="2" marker-end="url(#arrow)"/>
-                <path d="M330 260 C350 266 352 279 370 279" fill="none" stroke="#2c4d37" stroke-width="2" marker-end="url(#arrow)"/>
+              <g class="diagram">
+                <path d="M324 120 H372"/>
+                <path d="M324 155 H372"/>
+                <path d="M324 190 H372"/>
+              </g>
+              <g class="svg-label">
+                <text x="380" y="124">CONTEXT</text>
+                <text x="380" y="159">COLOUR</text>
+                <text x="380" y="194">MEMORY</text>
               </g>
             </svg>
-          </div>
+            <figcaption>Schematic of the learning circuitry under study.</figcaption>
+          </figure>
 
           <div>
             <h3>How does the human hippocampus organize learning?</h3>
             <p>
-              My academic work asks how hippocampal sharp-wave ripples reorganize during associative
-              spatial learning, and how this activity relates to behavioral performance, anatomical
+              My work asks how hippocampal sharp-wave ripples reorganize during associative spatial
+              learning, and how that activity relates to behavioural performance, anatomical
               location, and memory formation.
             </p>
             <p>
-              The central focus is human CA1: a hippocampal subfield where intracranial recordings
-              allow direct measurement of fast neural events during learning.
+              The focus is human CA1 — the hippocampal subfield where intracranial recordings allow
+              direct measurement of fast neural events while a person is actually learning.
             </p>
           </div>
         </div>
 
-        <div class="research-list">
-          <article class="research-item">
+        <div class="items">
+          <article class="item">
             <h3>Sharp-wave ripples and associative spatial learning</h3>
-            <div class="meta">Human CA1 · SEEG · Hippocampal dynamics</div>
+            <p class="meta">Human CA1 · SEEG · hippocampal dynamics</p>
             <p>
               How ripple activity in human CA1 reorganizes during learning: post-learning ripple-rate
-              ramping, posterior predominance, and the link between ripple rate and behavioral performance.
+              ramping, posterior predominance, and the link between ripple rate and behavioural
+              performance.
             </p>
           </article>
 
-          <article class="research-item">
+          <article class="item">
             <h3>Localizing electrodes within hippocampal subfields</h3>
-            <div class="meta">HippUnfold · CT–MRI coregistration · Anatomical precision</div>
+            <p class="meta">HippUnfold · CT–MRI coregistration</p>
             <p>
               A quantitative method for placing intracranial contacts within hippocampal subfields,
-              resolving CA1 channel assignment across subjects.
+              resolving CA1 channel assignment across subjects — the anatomical precision every
+              subfield-level claim depends on.
             </p>
           </article>
 
-          <article class="research-item">
+          <article class="item">
             <h3>Anterior–posterior functional differentiation</h3>
-            <div class="meta">Long-axis organization · Spatial learning · Ripple dynamics</div>
+            <p class="meta">Long-axis organization · spatial learning</p>
             <p>
               How position along the hippocampal long axis shapes ripple dynamics and the encoding
               of spatial zones.
@@ -1455,190 +569,174 @@ HTML
     </div>
   </section>
 
-  <section id="projects" class="section-card">
-    <div class="section-grid">
-      <div class="section-kicker">
-        <h2>Projects</h2>
-        <p class="section-note">
-          Scientific software, health-data modeling, AI workflows, and neural-signal tools.
-        </p>
-      </div>
+  <!-- ============ TRANSFER ============ -->
+  <section id="applied">
+    <div class="wrap grid">
+      <p class="label">Applied</p>
 
       <div>
-        <p class="project-intro">
-          These projects reflect the applied side of my work: building tools that transform complex
-          health, behavioral, and electrophysiological data into interpretable models, visualizations,
-          and reproducible workflows.
-        </p>
-
-        <div class="project-grid">
-          <article class="project-card">
-            <h3>GLMMs for health and behavioral data</h3>
-            <p>
-              A statistical modeling project focused on generalized linear mixed-effects models for
-              repeated-measures health and behavioral datasets. The emphasis is reproducible analysis,
-              subject-level variability, interpretable model outputs, and publication-quality visualization.
-            </p>
-            <a class="project-link" href="https://github.com/Nasim-photon" target="_blank" rel="noopener noreferrer">
-              GitHub profile →
-            </a>
-            <div class="project-footer">
-              <span class="chip">R</span>
-              <span class="chip">GLMM</span>
-              <span class="chip">Health data</span>
-              <span class="chip gold">Statistics</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <h3>sEEG RIPPY</h3>
-            <p>
-              A 1D convolutional neural network pipeline for automated sharp-wave ripple detection in 
-              intracranial EEG recordings. The project includes sophisticated signal preprocessing, robust model 
-              training in PyTorch, evaluation workflows, and comparison with traditional rule-based detection methods.
-            </p>
-            <div class="project-footer">
-              <span class="chip">Python</span>
-              <span class="chip">1D-CNN</span>
-              <span class="chip">Deep learning</span>
-              <span class="chip muted">GitHub coming soon</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <h3>Ripple-Agent</h3>
-            <p>
-              An AI-assisted research workflow for organizing ripple analysis, summarizing outputs,
-              checking pipeline steps, and supporting reproducible electrophysiology analysis. The goal
-              is to make complex ripple-analysis workflows easier to inspect, document, and reuse.
-            </p>
-            <div class="project-footer">
-              <span class="chip">Python</span>
-              <span class="chip">AI agent</span>
-              <span class="chip">Neuroscience</span>
-              <span class="chip muted">In development</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <h3>Ripple visualization GUI</h3>
-            <p>
-              An interactive Python GUI for visualizing ripple detections across time, channels, and
-              hippocampal anatomy. The tool supports inspection of spatial-temporal ripple patterns and
-              helps connect signal-level analysis with anatomical interpretation.
-            </p>
-            <a class="project-link" href="https://github.com/Nasim-photon" target="_blank" rel="noopener noreferrer">
-              GitHub profile →
-            </a>
-            <div class="project-footer">
-              <span class="chip">Python</span>
-              <span class="chip">GUI</span>
-              <span class="chip">Visualization</span>
-              <span class="chip gold">SEEG</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <h3>Reproducible neuroscience pipelines</h3>
-            <p>
-              End-to-end analysis workflows for human intracranial electrophysiology, including signal
-              preprocessing, ripple detection, behavioral alignment, mixed-effects modeling, and
-              publication-ready figures.
-            </p>
-            <div class="project-footer">
-              <span class="chip">MATLAB</span>
-              <span class="chip">R</span>
-              <span class="chip">Python</span>
-              <span class="chip gold">Research software</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="publications" class="section-card">
-    <div class="section-grid">
-      <div class="section-kicker">
-        <h2>Publications</h2>
-        <p class="section-note">
-          Manuscripts, chapters, and ongoing academic work.
-        </p>
-      </div>
-
-      <div>
-        <div class="pub-list">
-          <article class="pub">
-            <div class="title">
-              Sharp-wave ripple dynamics in human CA1 during associative spatial learning
-            </div>
-            <div class="cite">
-              Mortazavi, N., et al. <em>In preparation.</em>
-            </div>
-            <div class="tag-row">
-              <span class="chip">First author</span>
-              <span class="chip">2026</span>
-              <span class="chip gold">Human SEEG</span>
-            </div>
-          </article>
-
-          <article class="pub">
-            <div class="title">
-              Quantitative electrode localization within hippocampal subfields
-            </div>
-            <div class="cite">
-              Mortazavi, N., et al. <em>In preparation.</em>
-            </div>
-            <div class="tag-row">
-              <span class="chip">First author</span>
-              <span class="chip">2026</span>
-              <span class="chip gold">Hippocampal subfields</span>
-            </div>
-          </article>
-        </div>
-
-        <p class="scholar-link prose">
-          <a href="https://scholar.google.com/citations?user=CeyVQJ0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">
-            Full list on Google Scholar →
-          </a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="section-card">
-    <div class="section-grid">
-      <div class="section-kicker">
-        <h2>Contact</h2>
-        <p class="section-note">
-          Open to roles in computational science, AI for health, health data science, and clinical neuroscience.
-        </p>
-      </div>
-
-      <div class="contact-panel">
-        <div class="contact-box">
+        <div class="prose">
           <p>
-            As I finalize my PhD for defense in Summer 2026, I am actively seeking research and industry roles involving computational science, AI for health, health data analysis, clinical neuroscience, scientific software, and the interpretable modeling of complex biological data.
+            The problems I solve in the epilepsy monitoring unit are the problems of clinical data
+            generally: few subjects, many observations each, rare events, and results that have to
+            survive scrutiny.
           </p>
-
-          <a class="email-link" href="mailto:nmortaza@uwo.ca">
-            nmortaza@uwo.ca
-          </a>
         </div>
 
-        <div class="links" aria-label="Professional links">
-          <a href="https://scholar.google.com/citations?user=CeyVQJ0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Scholar</a>
+        <dl class="rows">
+          <div class="row">
+            <dt>Hierarchical data</dt>
+            <dd>Repeated-measures modelling where subject-level variability is the signal, not the
+              nuisance — the structure of most longitudinal patient data.</dd>
+          </div>
+          <div class="row">
+            <dt>Rare events</dt>
+            <dd>Detection under severe class imbalance, benchmarked against rule-based baselines
+              rather than against itself.</dd>
+          </div>
+          <div class="row">
+            <dt>Reproducibility</dt>
+            <dd>Pipelines that run end to end from raw recording to figure, built for data governed
+              by research-ethics protocols.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects">
+    <div class="wrap grid">
+      <p class="label">Projects</p>
+
+      <div class="items" style="margin-top:0">
+        <!-- TODO: replace each github.com/Nasim-photon link with the specific repository URL.
+             A link to a profile instead of a repo is the weakest part of this page. -->
+        <article class="item">
+          <h3>sEEG RIPPY</h3>
+          <p class="meta">Python · PyTorch · 1D-CNN</p>
+          <p>
+            A 1D convolutional network for automated sharp-wave ripple detection in intracranial
+            EEG: signal preprocessing, model training, evaluation, and head-to-head comparison with
+            traditional rule-based detectors.
+          </p>
+          <span class="status">Repository in preparation</span>
+        </article>
+
+        <article class="item">
+          <h3>Ripple visualization GUI</h3>
+          <p class="meta">Python · scientific visualization</p>
+          <p>
+            An interactive tool for inspecting ripple detections across time, channels, and
+            hippocampal anatomy — connecting signal-level analysis to anatomical interpretation.
+          </p>
+          <a class="more" href="https://github.com/Nasim-photon" target="_blank" rel="noopener noreferrer">Code →</a>
+        </article>
+
+        <article class="item">
+          <h3>GLMMs for health and behavioural data</h3>
+          <p class="meta">R · mixed-effects modelling</p>
+          <p>
+            Generalized linear mixed-effects models for repeated-measures health and behavioural
+            datasets, with an emphasis on subject-level variability, interpretable model output,
+            and publication-quality figures.
+          </p>
+          <a class="more" href="https://github.com/Nasim-photon" target="_blank" rel="noopener noreferrer">Code →</a>
+        </article>
+
+        <article class="item">
+          <h3>Reproducible electrophysiology pipelines</h3>
+          <p class="meta">MATLAB · Python · R</p>
+          <p>
+            End-to-end workflows for human intracranial electrophysiology: preprocessing, ripple
+            detection, behavioural alignment, mixed-effects modelling, and publication-ready
+            figures.
+          </p>
+        </article>
+
+        <!-- Ripple-Agent was removed: an unreleased tool with no code to show reads as
+             unfinished. Add it back once there is a repository to link. -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PUBLICATIONS ============ -->
+  <section id="publications">
+    <div class="wrap grid">
+      <p class="label">Publications</p>
+
+      <div>
+        <!-- TODO: add your Oxford University Press book chapter on fMRI network analysis here,
+             with the full citation and DOI. It is the one published item you have and it is
+             currently missing from the site entirely. Template:
+        <article class="pub">
+          <div class="title">Chapter title</div>
+          <div class="cite">Mortazavi, N., Co-author, A. In: Book title. Oxford University Press, YEAR. doi:XX.XXXX/XXXXX</div>
+        </article>
+        -->
+
+        <article class="pub">
+          <div class="title">
+            Sharp-wave ripple dynamics in human CA1 during associative spatial learning
+          </div>
+          <div class="cite">Mortazavi, N., et al. — in preparation, 2026</div>
+          <p class="finding">
+            Ripple rate ramps after learning and tracks behavioural accuracy, with a posterior
+            predominance along the hippocampal long axis.
+          </p>
+          <!-- TODO: post a bioRxiv preprint and link it here. "In preparation" is not
+               something a reader can evaluate; a preprint is. -->
+        </article>
+
+        <article class="pub">
+          <div class="title">
+            Quantitative electrode localization within hippocampal subfields
+          </div>
+          <div class="cite">Mortazavi, N., et al. — in preparation, 2026</div>
+          <p class="finding">
+            A reproducible procedure for assigning intracranial contacts to hippocampal subfields
+            across subjects.
+          </p>
+        </article>
+
+        <p class="prose" style="margin-top:2rem">
+          <a href="https://scholar.google.com/citations?user=CeyVQJ0AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap grid">
+      <p class="label">Contact</p>
+
+      <div>
+        <div class="prose">
+          <p>
+            I am finishing my PhD, with a defence expected in Summer 2026, and looking for roles in
+            health data science, computational science, and applied machine learning for clinical
+            data.
+          </p>
+          <!-- Uncomment when you are ready to state it publicly:
+          <p>Based in London, Ontario; relocating to Toronto in late 2026.</p>
+          -->
+        </div>
+
+        <a class="email" href="mailto:nmortaza@uwo.ca">nmortaza@uwo.ca</a>
+
+        <div class="links">
+          <a href="https://scholar.google.com/citations?user=CeyVQJ0AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Scholar</a>
           <a href="https://github.com/Nasim-photon" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/nasimmortazavi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://twitter.com/NasimMortazavi" target="_blank" rel="noopener noreferrer">Twitter</a>
         </div>
       </div>
     </div>
   </section>
 
-  <footer>
-    <span class="footer-mark">© 2026 Nasim Mortazavi</span>
-    <span>Computational science · Neuroscience · AI for health</span>
+  <footer class="wrap">
+    <span>© 2026 Nasim Mortazavi</span>
+    <span>Computational science · neuroscience · health data</span>
   </footer>
 </main>
 
