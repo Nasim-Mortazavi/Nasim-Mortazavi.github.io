@@ -6,7 +6,7 @@
 
 <title>Nasim Mortazavi — Computational Scientist</title>
 
-<meta name="description" content="Nasim Mortazavi builds and validates computational tools for noisy human biosignals: intracranial SEEG, hippocampal sharp-wave ripples, mixed-effects modelling, and reproducible analysis pipelines for health data.">
+<meta name="description" content="Nasim Mortazavi — data and research analyst. Statistical modelling, predictive analysis and reproducible reporting on large, messy clinical datasets: mixed-effects models, validation by simulation and permutation, and cohort data built for audit.">
 <meta name="author" content="Nasim Mortazavi">
 <meta name="theme-color" content="#fdfcf8">
 <link rel="canonical" href="https://nasim-mortazavi.github.io/">
@@ -14,12 +14,12 @@
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://nasim-mortazavi.github.io/">
 <meta property="og:title" content="Nasim Mortazavi — Computational Scientist">
-<meta property="og:description" content="Human hippocampal SEEG, sharp-wave ripples, mixed-effects modelling, and reproducible pipelines for health data.">
+<meta property="og:description" content="Statistical modelling, predictive analysis and reproducible reporting on large clinical datasets.">
 <!-- TODO: add a 1200x630 preview image to the repo (e.g. og.png) and uncomment:
 <meta property="og:image" content="https://nasim-mortazavi.github.io/og.png"> -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nasim Mortazavi — Computational Scientist">
-<meta name="twitter:description" content="Human hippocampal SEEG, sharp-wave ripples, mixed-effects modelling, and reproducible pipelines for health data.">
+<meta name="twitter:description" content="Statistical modelling, predictive analysis and reproducible reporting on large clinical datasets.">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fdfcf8'/%3E%3Cpath d='M3 16c2 0 2-7 4-7s2 14 4 14 2-16 4-16 2 16 4 16 2-14 4-14 2 7 4 7' fill='none' stroke='%232c4d37' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 
@@ -164,6 +164,11 @@ h1,h2,h3{font-weight:500;margin:0;line-height:1.15;letter-spacing:-.015em}
   font-size:clamp(2.9rem,8vw,5.2rem);
   line-height:1.02;
   margin:0 0 1.5rem;
+}
+
+.hero .role{
+  font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 1.4rem;
 }
 
 .hero .lede{
@@ -334,17 +339,18 @@ footer{
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Nasim Mortazavi",
-  "jobTitle": "Computational Scientist",
+  "jobTitle": "Data and Research Analyst",
   "url": "https://nasim-mortazavi.github.io/",
   "email": "mailto:nmortaza@uwo.ca",
   "affiliation": {
     "@type": "Organization",
     "name": "Western University — Robarts Research Institute, Schulich School of Medicine & Dentistry"
   },
-  "alumniOf": {
-    "@type": "Organization",
-    "name": "Western University"
-  },
+  "alumniOf": [
+    {"@type": "Organization", "name": "Western University"},
+    {"@type": "Organization", "name": "Isfahan University of Technology"}
+  ],
+  "address": {"@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA"},
   "sameAs": [
     "https://scholar.google.com/citations?user=CeyVQJ0AAAAJ&hl=en",
     "https://github.com/Nasim-photon",
@@ -353,14 +359,16 @@ footer{
     "https://twitter.com/NasimMortazavi"
   ],
   "knowsAbout": [
-    "Computational neuroscience",
+    "Statistical modelling",
+    "Mixed-effects models",
+    "Predictive modelling",
+    "Health data science",
+    "Clinical cohort design",
+    "Reproducible reporting",
     "Intracranial EEG (SEEG)",
     "Hippocampal sharp-wave ripples",
-    "Associative memory and spatial learning",
-    "Mixed-effects modelling",
     "Signal processing",
-    "Deep learning",
-    "Health data science"
+    "Machine learning"
   ]
 }
 </script>
@@ -393,9 +401,11 @@ footer{
       <div>
         <h1>Nasim<br>Mortazavi</h1>
 
+        <p class="role">Data &amp; Research Analyst</p>
+
         <p class="lede">
-          I build and validate computational tools for noisy human biosignals — intracranial
-          recordings, behaviour, and clinical data.
+          I turn large, messy clinical data into findings people can act on — analysis plan
+          first, model second, validated by simulation and permutation.
         </p>
 
         <div class="actions">
@@ -407,8 +417,8 @@ footer{
         </div>
 
         <p class="stack">
-          Python · R · MATLAB<br>
-          PyTorch · EEGLAB · lme4
+          Python · R · SQL · SAS · MATLAB<br>
+          lme4 · PyTorch · EEGLAB · R Markdown
         </p>
       </div>
 
@@ -422,8 +432,8 @@ footer{
           <text class="svg-label" x="0" y="234">100 ms</text>
         </svg>
         <figcaption>
-          Sharp-wave ripple, simulated for illustration — the event class my detection
-          pipelines are built to find in human CA1.
+          Sharp-wave ripple, simulated for illustration — the event class RippleScope is
+          built to detect in human CA1.
         </figcaption>
       </figure>
     </div>
@@ -443,24 +453,30 @@ footer{
           </p>
 
           <p>
-            My doctoral research studies human associative memory using intracranial SEEG
-            recordings from the hippocampus of patients undergoing epilepsy monitoring. The focus
-            is sharp-wave ripples — brief, high-frequency bursts tied to memory consolidation —
-            and how they reorganize as people learn.
+            My doctoral research studies human associative memory using intracranial recordings
+            from patients undergoing epilepsy monitoring — a 30-patient cohort of roughly three
+            terabytes, analysed end to end. The focus is sharp-wave ripples: brief, high-frequency
+            bursts tied to memory consolidation, and how they reorganize as people learn.
           </p>
 
           <p>
-            Alongside the neuroscience I build the software the science needs: reproducible
-            analysis pipelines, mixed-effects models, neural-signal classifiers, and interactive
-            visualization tools for data that is noisy, hierarchical, and expensive to collect.
+            The analysis is only part of the job. I designed the cohort database in SQL at
+            patient, session, electrode and trial level, with quality control and controlled
+            access for PHI-sensitive data under research-ethics oversight; abstracted structured
+            variables from patient charts and neurological reports; wrote the analysis plan before
+            fitting anything; and delivered the results as reproducible reports. I have also
+            reviewed analyses line by line for two MSc students through to thesis defence.
           </p>
         </div>
 
         <dl class="rows">
-          <div class="row"><dt>Programming</dt><dd>Python · R · MATLAB</dd></div>
-          <div class="row"><dt>Modelling</dt><dd>GLMMs · hierarchical models · statistical inference</dd></div>
-          <div class="row"><dt>Machine learning</dt><dd>1D-CNNs · PyTorch · imbalanced event detection</dd></div>
-          <div class="row"><dt>Neural data</dt><dd>SEEG · sharp-wave ripples · EEGLAB · HippUnfold</dd></div>
+          <div class="row"><dt>Languages</dt><dd>Python · R · SQL · SAS · MATLAB</dd></div>
+          <div class="row"><dt>Modelling</dt><dd>Multivariable and logistic regression · generalized linear and mixed-effects models · negative binomial regression · predictive modelling · Bayesian inference · network analysis</dd></div>
+          <div class="row"><dt>Validation</dt><dd>Simulation-based validation · permutation testing · bootstrap · cross-validation · calibration · leakage checks</dd></div>
+          <div class="row"><dt>Health data</dt><dd>Hospital patient records · chart abstraction · ICD-10-CA · CIHI DAD and NACRS conventions · cohort schema design · de-identification under REB oversight</dd></div>
+          <div class="row"><dt>Reporting</dt><dd>R Markdown · Jupyter · STROBE and TRIPOD · data visualization</dd></div>
+          <div class="row"><dt>Neural data</dt><dd>Intracranial EEG · sharp-wave ripples · EEGLAB · HippUnfold</dd></div>
+          <div class="row"><dt>Tools</dt><dd>Git · Linux</dd></div>
         </dl>
 
         <p class="sublabel">Background</p>
@@ -468,17 +484,23 @@ footer{
           <!-- TODO: add years to each line, e.g. "2021 — present". -->
           <div class="row">
             <dt>Doctoral</dt>
-            <dd>PhD candidate, Neuroscience — Robarts Research Institute, Schulich School of
-              Medicine &amp; Dentistry, Western University. Defence expected Summer 2026.</dd>
+            <dd>PhD, Neuroscience — Schulich School of Medicine &amp; Dentistry, Western
+              University. Expected 2026.</dd>
           </div>
           <div class="row">
             <dt>Clinical</dt>
-            <dd>Graduate Student Research Assistant — Epilepsy Monitoring Unit,
-              London Health Sciences Centre.</dd>
+            <dd>Clinical Research Assistant — Epilepsy Monitoring Unit, London Health Sciences
+              Centre, with Robarts Research Institute / Western University.</dd>
           </div>
           <div class="row">
             <dt>Earlier</dt>
-            <dd>MSc Computational Physics · MSc Theoretical Particle Physics.</dd>
+            <dd>MSc Computational Physics, Western University · MSc Theoretical Particle Physics,
+              Isfahan University of Technology · BSc Applied Physics, Azad University.</dd>
+          </div>
+          <div class="row">
+            <dt>Awards</dt>
+            <dd>Dean's Research Scholarship, Western University · Best Presentation Award,
+              CNS Research Day.</dd>
           </div>
         </dl>
       </div>
@@ -530,7 +552,8 @@ footer{
             </p>
             <p>
               The focus is human CA1 — the hippocampal subfield where intracranial recordings allow
-              direct measurement of fast neural events while a person is actually learning.
+              direct measurement of fast neural events while a person is actually learning. The
+              work rests on a 30-patient cohort of roughly three terabytes of recordings.
             </p>
           </div>
         </div>
@@ -542,7 +565,8 @@ footer{
             <p>
               How ripple activity in human CA1 reorganizes during learning: post-learning ripple-rate
               ramping, posterior predominance, and the link between ripple rate and behavioural
-              performance.
+              performance. The analysis also establishes how epileptic discharges interact with the
+              learning signal — a confound that biases naive analyses in this population.
             </p>
           </article>
 
@@ -578,26 +602,34 @@ footer{
         <div class="prose">
           <p>
             The problems I solve in the epilepsy monitoring unit are the problems of clinical data
-            generally: few subjects, many observations each, rare events, and results that have to
-            survive scrutiny.
+            generally: few subjects, many observations each, rare events, sensitive records, and
+            results that have to survive scrutiny.
           </p>
         </div>
 
         <dl class="rows">
           <div class="row">
-            <dt>Hierarchical data</dt>
-            <dd>Repeated-measures modelling where subject-level variability is the signal, not the
-              nuisance — the structure of most longitudinal patient data.</dd>
+            <dt>Analysis plan first</dt>
+            <dd>Pre-specified analysis plans written before fitting, then multivariable regression
+              and mixed-effects models with nested random effects — the structure of most
+              longitudinal patient data, where subject-level variability is the signal rather than
+              the nuisance.</dd>
           </div>
           <div class="row">
-            <dt>Rare events</dt>
-            <dd>Detection under severe class imbalance, benchmarked against rule-based baselines
-              rather than against itself.</dd>
+            <dt>Validation</dt>
+            <dd>Simulation, permutation, bootstrap, leave-one-subject-out sensitivity, calibration
+              and leakage checks. A model I have not tried to break is not a result.</dd>
           </div>
           <div class="row">
-            <dt>Reproducibility</dt>
-            <dd>Pipelines that run end to end from raw recording to figure, built for data governed
-              by research-ethics protocols.</dd>
+            <dt>Data that can be audited</dt>
+            <dd>Cohort schemas designed at the level the questions are asked, human-in-the-loop
+              quality control, missingness assessment, and controlled access for PHI-sensitive data
+              under research-ethics oversight.</dd>
+          </div>
+          <div class="row">
+            <dt>Reporting</dt>
+            <dd>Reproducible reports in R Markdown and Jupyter, following STROBE and TRIPOD, written
+              for readers who will act on the finding rather than re-derive it.</dd>
           </div>
         </dl>
       </div>
@@ -610,52 +642,68 @@ footer{
       <p class="label">Projects</p>
 
       <div class="items" style="margin-top:0">
-        <!-- TODO: replace each github.com/Nasim-photon link with the specific repository URL.
-             A link to a profile instead of a repo is the weakest part of this page. -->
+        <!-- TODO: replace each github.com/Nasim-photon link with the specific repository URL. -->
         <article class="item">
-          <h3>sEEG RIPPY</h3>
-          <p class="meta">Python · PyTorch · 1D-CNN</p>
+          <h3>RippleScope</h3>
+          <p class="meta">Python · signal processing · intracranial EEG</p>
           <p>
-            A 1D convolutional network for automated sharp-wave ripple detection in intracranial
-            EEG: signal preprocessing, model training, evaluation, and head-to-head comparison with
-            traditional rule-based detectors.
-          </p>
-          <span class="status">Repository in preparation</span>
-        </article>
-
-        <article class="item">
-          <h3>Ripple visualization GUI</h3>
-          <p class="meta">Python · scientific visualization</p>
-          <p>
-            An interactive tool for inspecting ripple detections across time, channels, and
-            hippocampal anatomy — connecting signal-level analysis to anatomical interpretation.
-          </p>
-          <a class="more" href="https://github.com/Nasim-photon" target="_blank" rel="noopener noreferrer">Code →</a>
-        </article>
-
-        <article class="item">
-          <h3>GLMMs for health and behavioural data</h3>
-          <p class="meta">R · mixed-effects modelling</p>
-          <p>
-            Generalized linear mixed-effects models for repeated-measures health and behavioural
-            datasets, with an emphasis on subject-level variability, interpretable model output,
-            and publication-quality figures.
-          </p>
-          <a class="more" href="https://github.com/Nasim-photon" target="_blank" rel="noopener noreferrer">Code →</a>
-        </article>
-
-        <article class="item">
-          <h3>Reproducible electrophysiology pipelines</h3>
-          <p class="meta">MATLAB · Python · R</p>
-          <p>
-            End-to-end workflows for human intracranial electrophysiology: preprocessing, ripple
-            detection, behavioural alignment, mixed-effects modelling, and publication-ready
-            figures.
+            A toolbox for sharp-wave ripple detection in human intracranial EEG: preprocessing,
+            detection, evaluation against rule-based baselines, and the reporting layer around
+            them. First-author manuscript under submission at the Journal of Neural Engineering.
           </p>
         </article>
 
-        <!-- Ripple-Agent was removed: an unreleased tool with no code to show reads as
-             unfinished. Add it back once there is a repository to link. -->
+        <article class="item">
+          <h3>Clinician-facing review application</h3>
+          <p class="meta">Python · GUI · human-in-the-loop QC</p>
+          <p>
+            A point-and-click tool that puts the clinician, not the script, in charge of the
+            quality-control loop: events are reviewed and labelled by hand, and every decision
+            persists per event, so the dataset that comes out is audit-ready. Built for staff who
+            do not code, and in internal use.
+          </p>
+        </article>
+
+        <article class="item">
+          <h3>Entropy- and energy-based event classification</h3>
+          <p class="meta">MATLAB · Python · feature engineering</p>
+          <p>
+            A method that separates clinical events with nearly identical waveforms — changing
+            which tissue is identified as epileptic and cutting the clinical team's manual review
+            burden. Best Presentation Award, CNS Research Day.
+          </p>
+        </article>
+
+        <article class="item">
+          <h3>Cohort database and quality control</h3>
+          <p class="meta">SQL · PHI governance · data auditing</p>
+          <p>
+            A schema for a 30-patient intracranial cohort at patient, session, electrode and trial
+            level, with quality-control procedures, missingness assessment and controlled-access
+            practice for PHI-sensitive data under research-ethics oversight.
+          </p>
+        </article>
+
+        <article class="item">
+          <h3>Mixed-effects modelling for health and behavioural data</h3>
+          <p class="meta">R · lme4 · reproducible reporting</p>
+          <p>
+            Generalized linear and mixed-effects models for repeated-measures health and
+            behavioural datasets, with nested random effects, interpretable model output, and
+            figures produced by the same pipeline that produced the estimates.
+          </p>
+          <a class="more" href="https://github.com/Nasim-photon" target="_blank" rel="noopener noreferrer">Code &rarr;</a>
+        </article>
+
+        <!-- TODO: HALO goes here. Copy the block above and fill in one sentence saying what it
+             does and what it is built on. I left it out rather than describe a tool I have not
+             seen. Template:
+        <article class="item">
+          <h3>HALO</h3>
+          <p class="meta">stack &middot; stack &middot; stack</p>
+          <p>What it does, in one or two sentences.</p>
+        </article>
+        -->
       </div>
     </div>
   </section>
@@ -666,37 +714,43 @@ footer{
       <p class="label">Publications</p>
 
       <div>
-        <!-- TODO: add your Oxford University Press book chapter on fMRI network analysis here,
-             with the full citation and DOI. It is the one published item you have and it is
-             currently missing from the site entirely. Template:
-        <article class="pub">
-          <div class="title">Chapter title</div>
-          <div class="cite">Mortazavi, N., Co-author, A. In: Book title. Oxford University Press, YEAR. doi:XX.XXXX/XXXXX</div>
-        </article>
-        -->
-
         <article class="pub">
           <div class="title">
             Sharp-wave ripple dynamics in human CA1 during associative spatial learning
           </div>
-          <div class="cite">Mortazavi, N., et al. — in preparation, 2026</div>
+          <div class="cite">Mortazavi, N., et al. &mdash; first author, under submission, Nature</div>
           <p class="finding">
             Ripple rate ramps after learning and tracks behavioural accuracy, with a posterior
-            predominance along the hippocampal long axis.
+            predominance along the hippocampal long axis; the analysis also separates the learning
+            signal from interictal epileptic discharges.
           </p>
-          <!-- TODO: post a bioRxiv preprint and link it here. "In preparation" is not
-               something a reader can evaluate; a preprint is. -->
+          <!-- TODO: once a preprint is posted, link it here. -->
+        </article>
+
+        <article class="pub">
+          <div class="title">
+            RippleScope: a toolbox for sharp-wave ripple detection in human intracranial EEG
+          </div>
+          <div class="cite">Mortazavi, N., et al. &mdash; first author, under submission, Journal of Neural Engineering</div>
         </article>
 
         <article class="pub">
           <div class="title">
             Quantitative electrode localization within hippocampal subfields
           </div>
-          <div class="cite">Mortazavi, N., et al. — in preparation, 2026</div>
+          <div class="cite">Mortazavi, N., et al. &mdash; in preparation</div>
           <p class="finding">
             A reproducible procedure for assigning intracranial contacts to hippocampal subfields
             across subjects.
           </p>
+        </article>
+
+        <article class="pub">
+          <!-- TODO: add the chapter title and the DOI. -->
+          <div class="title">
+            Book chapter on fMRI network analysis
+          </div>
+          <div class="cite">Mortazavi, N., et al. &mdash; first author. Oxford University Press, 2018</div>
         </article>
 
         <p class="prose" style="margin-top:2rem">
@@ -714,13 +768,12 @@ footer{
       <div>
         <div class="prose">
           <p>
-            I am finishing my PhD, with a defence expected in Summer 2026, and looking for roles in
-            health data science, computational science, and applied machine learning for clinical
-            data.
+            I am finishing my PhD, expected in 2026, and looking for data and research analyst
+            roles in health data, clinical research, and applied statistical modelling.
           </p>
-          <!-- Uncomment when you are ready to state it publicly:
-          <p>Based in London, Ontario; relocating to Toronto in late 2026.</p>
-          -->
+          <p>
+            Toronto, Ontario. Canadian citizen &mdash; no sponsorship required.
+          </p>
         </div>
 
         <a class="email" href="mailto:nmortaza@uwo.ca">nmortaza@uwo.ca</a>
@@ -736,7 +789,7 @@ footer{
 
   <footer class="wrap">
     <span>© 2026 Nasim Mortazavi</span>
-    <span>Computational science · neuroscience · health data</span>
+    <span>Statistical modelling · health data · reproducible research</span>
   </footer>
 </main>
 
